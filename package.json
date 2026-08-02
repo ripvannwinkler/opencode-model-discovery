@@ -1,0 +1,26 @@
+{
+  "name": "opencode-model-discovery",
+  "version": "0.1.0",
+  "description": "Auto-discover models from a local OpenAI-compatible API gateway and inject them into opencode's provider config at startup.",
+  "type": "module",
+  "main": "plugin/llama-router-discovery.js",
+  "files": [
+    "plugin"
+  ],
+  "exports": {
+    ".": "./plugin/llama-router-discovery.js"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "llama.cpp",
+    "llamacpp",
+    "llm",
+    "local-models",
+    "model-discovery"
+  ],
+  "license": "MIT",
+  "engines": {
+    "opencode": ">=1.18.0"
+  }
+}
