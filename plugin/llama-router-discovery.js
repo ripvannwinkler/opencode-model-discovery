@@ -25,6 +25,15 @@
 const GATEWAY = "http://127.0.0.1:8080/v1"
 const DEFAULT_OUTPUT = 32768
 
+// Optional friendly display names keyed by gateway model ID. Entries here
+// override the raw ID in the model picker; unlisted models use their ID.
+const MODEL_NAMES = {
+  "Qwen3.6-27B-NVFP4-pi-tune": "Qwen3.6 27B (NVFP4 pi-tune, MTP)",
+  "Qwen3.6-35B-A3B-UD-Q4_K_XL_MTP": "Qwen3.6 35B A3B (UD-Q4_K_XL, MTP)",
+  "Gemma-4-26B-A4B-it-QAT": "Gemma 4 26B A4B it (QAT)",
+  "Gemma-3-27B-it-abliterated": "Gemma 3 27B it (abliterated, vision)",
+}
+
 export const LlamaRouterDiscovery = async () => {
   return {
     config: async (config) => {
@@ -40,7 +49,7 @@ export const LlamaRouterDiscovery = async () => {
           for (const m of data ?? []) {
             const context = ctxSizeFromArgs(m.status?.args)
             discovered[m.id] = {
-              name: m.id,
+              name: MODEL_NAMES[m.id] ?? m.id,
               ...(context ? { limit: { context, output: DEFAULT_OUTPUT } } : {}),
             }
           }

@@ -24,13 +24,24 @@ opencode has **no native model auto-discovery for custom providers**:
 
 ## Install
 
-Save `plugin/llama-router-discovery.js` into your global plugin directory:
+Make the plugin available in your global plugin directory. A **symlink** keeps
+the installed plugin in sync with this repo (git pull → next startup):
 
-```
-~/.config/opencode/plugins/llama-router-discovery.js
+```powershell
+# symlink (elevated PowerShell, or with Windows Developer Mode enabled)
+New-Item -ItemType SymbolicLink `
+  -Path "$env:USERPROFILE\.config\opencode\plugins\llama-router-discovery.js" `
+  -Target "<path-to-repo>\plugin\llama-router-discovery.js"
 ```
 
-(or `.opencode/plugins/` inside a project to scope it to that project).
+or simply copy it (works without admin, but can drift from the repo):
+
+```powershell
+Copy-Item plugin/llama-router-discovery.js "$env:USERPROFILE\.config\opencode\plugins\"
+```
+
+Use `.opencode/plugins/` inside a project instead to scope the plugin to that
+project.
 
 ## Configure
 
