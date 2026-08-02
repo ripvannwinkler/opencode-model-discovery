@@ -45,14 +45,6 @@ const GATEWAYS = [
     baseURL: "http://127.0.0.1:8080/v1",
     context: "llamacpp-args",
   },
-  {
-    providerID: "local-router",
-    name: "Local Router",
-    baseURL: "http://127.0.0.1:3625/v1",
-    context: "context-window",
-    // env var fallback when options.apiKey isn't set in opencode.json
-    apiKeyEnv: "LOCAL_ROUTER_API_KEY",
-  },
 ]
 
 export const LlamaRouterDiscovery = async () => {
